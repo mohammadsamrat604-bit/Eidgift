@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঈদ মোবারক - সম্রাটের স্পেশাল উপহার</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #fbbf24;
+            --deep-gold: #d97706;
+            --night: #020617;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--night);
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #f8fafc;
+        }
+
+        /* Enhanced Star Field with Parallax */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.8); }
+            50% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+        }
+
+        /* Floating Lanterns */
+        .lantern {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: rgba(251, 191, 36, 0.6);
+            border-radius: 5px;
+            box-shadow: 0 0 20px var(--gold);
+            animation: rise 15s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes rise {
+            from { transform: translateY(110vh) rotate(0deg); opacity: 0.8; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Container with 3D Depth */
+        .card-container {
+            position: relative;
+            width: 90%;
+            max-width: 550px;
+            height: 600px;
+            perspective: 2000px;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(251, 191, 36, 0.05);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0;
+            transform: scale(0.8) rotateX(10deg);
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: scale(1) rotateX(0deg);
+            pointer-events: auto;
+        }
+
+        /* Typography & Decoration */
+        .eid-text-gradient {
+            background: linear-gradient(135deg, #fff7ed 0%, #fbbf24 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3.5rem;
+            font-weight: 800;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+        }
+
+        .name-badge {
+            font-size: 1.3rem;
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--gold);
+            padding: 8px 30px;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+            letter-spacing: 2px;
+        }
+
+        /* Navigation Buttons with Glow */
+        .btn-custom {
+            background: linear-gradient(45deg, #fbbf24, #d97706);
+            color: #000;
+            font-weight: 700;
+            padding: 12px 35px;
+            border-radius: 50px;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(217, 119, 6, 0.5);
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+    <div id="lanterns"></div>
+
+    <div class="card-container">
+        <!-- Page 1: Grand Opening -->
+        <div class="page active" id="page1">
+            <div class="animate-bounce mb-4">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#FBBF24"/>
+                </svg>
+            </div>
+            <h1 class="eid-text-gradient">ঈদ মোবারক</h1>
+            <p class="text-xl text-slate-200 mt-4 px-6">
+                আসমানী খুশির জোয়ারে ভেসে আসুক আপনার প্রতিটি দিন। পবিত্র ইদ-উল-ফিতরের অনেক অনেক শুভেচ্ছা!
+            </p>
+            <div class="name-badge">শুভেচ্ছান্তে: সম্রাট</div>
+            <button class="btn-custom mt-12" onclick="showPage(2)">আনন্দযাত্রা শুরু করুন →</button>
+        </div>
+
+        <!-- Page 2: Heartfelt Wishes -->
+        <div class="page" id="page2">
+            <div class="text-6xl mb-6">🕌</div>
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6">সম্প্রীতি ও ভালোবাসা</h2>
+            <p class="text-lg text-slate-300 italic">
+                "তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম" <br>
+                (আল্লাহ আমাদের এবং আপনার নেক আমলগুলো কবুল করুন)
+            </p>
+            <p class="text-lg text-slate-300 mt-6 leading-relaxed">
+                ঈদের এই চাঁদ আপনার জীবনে নিয়ে আসুক শান্তি, সমৃদ্ধি আর অফুরন্ত ভালোবাসা। ভালোবাসার বন্ধন হোক আরও দৃঢ়।
+            </p>
+            <div class="flex gap-4 mt-10">
+                <button class="nav-btn border border-yellow-500/30 px-6 py-2 rounded-full" onclick="showPage(1)">আগে</button>
+                <button class="btn-custom" onclick="showPage(3)">পরের ধাপ →</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Magic Celebration -->
+        <div class="page" id="page3">
+            <div class="text-7xl mb-6">🎉</div>
+            <h2 class="text-3xl font-bold text-yellow-500 mb-4">ঈদের উপহার</h2>
+            <p class="text-lg text-slate-300 mb-8 px-4">
+                সম্রাটের পক্ষ থেকে আপনার জন্য একটি বিশেষ ম্যাজিক অপেক্ষা করছে। বাটনে ক্লিক করে ইদের আকাশ রাঙিয়ে দিন!
+            </p>
+            <button class="btn-custom text-lg px-12 py-5" onclick="triggerMagic(this)">ম্যাজিক দেখুন ✨</button>
+            
+            <div id="final-wish" class="hidden mt-8 text-2xl font-bold text-white animate-pulse">
+                🌙 ঈদ মোবারক! সারাজীবন হাসিখুশি থাকুন 🌙
+            </div>
+            <button class="mt-12 text-sm opacity-40 hover:opacity-100 transition" onclick="showPage(1)">আবার দেখুন</button>
+        </div>
+    </div>
+
+    <script>
+        // Generate Parallax Stars
+        const starContainer = document.getElementById('stars');
+        for (let i = 0; i < 180; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.setProperty('--duration', (Math.random() * 4 + 3) + 's');
+            starContainer.appendChild(star);
+        }
+
+        // Generate Floating Lanterns
+        const lanternContainer = document.getElementById('lanterns');
+        for (let i = 0; i < 12; i++) {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.left = Math.random() * 100 + 'vw';
+            lantern.style.animationDelay = Math.random() * 15 + 's';
+            lantern.style.width = (Math.random() * 20 + 10) + 'px';
+            lantern.style.height = (parseFloat(lantern.style.width) * 1.3) + 'px';
+            lanternContainer.appendChild(lantern);
+        }
+
+        // Page Control
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        // Celebration Magic
+        function triggerMagic(btn) {
+            btn.style.display = 'none';
+            document.getElementById('final-wish').classList.remove('hidden');
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 150);
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#fde047', '#4ade80', '#60a5fa', '#f472b6', '#fbbf24', '#ff4d4d', '#ffffff'];
+            for (let i = 0; i < 45; i++) {
+                const p = document.createElement('div');
+                p.className = 'firework-particle';
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.boxShadow = `0 0 15px ${p.style.backgroundColor}`;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 180 + 60;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist;
+
+                p.animate([
+                    { transform: 'translate(0, 0) scale(1.5)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1800,
+                    easing: 'ease-out',
+                    fill: 'forwards'
+                });
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1800);
+            }
+        }
+    </script>
+</body>
+</html>
